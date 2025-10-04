@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  /* palette */
+  --brand: #2456c2;
+  --success: #3ccf91;
+  --accent: #ff8a3d;
+  --dark: #0d0d0d;
+  --paper: #f5f7fa;
+  --sidebar-bg: #f5f7fa;
+  --icon-bg: rgba(255, 255, 255, 0.92);
+  --icon-border: #3ccf91;
+  --text: #222;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html, body {
+  height: 100%;
+  background: var(--background);
+  color: var(--text);
+
+}
+
+/* Helpers brand avec Tailwind v4 (valeurs arbitraires via CSS vars) */
+.bg-brand { background-color: var(--brand); }
+.text-brand { color: var(--brand); }
+.border-brand { border-color: var(--brand); }
+.bg-paper { background-color: var(--paper); }
+.text-accent { color: var(--accent); }
+.text-success { color: var(--success); }
