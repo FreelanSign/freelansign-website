@@ -1,33 +1,44 @@
-import { ReactNode } from "react";
+"use client";
+import { motion, type Variants } from "framer-motion";
+import FeatureCard from "./FeaturesCards";
 
-type Color = "brand" | "accent" | "success";
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.02, when: "beforeChildren" } },
+};
 
-export default function FeatureCard({
-  icon,
-  title,
-  children,
-  color = "brand",
-}: {
-  icon: ReactNode;
-  title: string;
-  children: ReactNode;
-  color?: Color;
-}) {
-  const colorStyles = {
-    brand: "bg-blue-50 border-blue-200 text-[var(--brand)]",
-    accent: "bg-orange-50 border-orange-200 text-[var(--accent)]",
-    success: "bg-emerald-50 border-emerald-200 text-[var(--success)]",
-  };
-
+export default function FeaturesGrid() {
   return (
-    <div className="group rounded-2xl border-2 border-gray-100 bg-white p-8 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all duration-300">
-      <div
-        className={`mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border-2 ${colorStyles[color]} transition-transform group-hover:scale-110`}
+    <motion.section
+      variants={container}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.25 }}
+      className="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6"
+    >
+      <FeatureCard
+        icon={<span className="text-2xl">🧾</span>}
+        title="Devis rapides"
+        color="brand"
       >
-        {icon}
-      </div>
-      <h3 className="font-bold text-xl mb-2">{title}</h3>
-      <p className="opacity-75 leading-relaxed">{children}</p>
-    </div>
+        Crée, envoie et signe en quelques clics.
+      </FeatureCard>
+
+      <FeatureCard
+        icon={<span className="text-2xl">✍️</span>}
+        title="Signature simple"
+        color="accent"
+      >
+        Parcours de signature fluide pour toi et tes clients.
+      </FeatureCard>
+
+      <FeatureCard
+        icon={<span className="text-2xl">📊</span>}
+        title="Suivi & relances"
+        color="success"
+      >
+        Statuts, rappels et relances automatisées.
+      </FeatureCard>
+    </motion.section>
   );
 }

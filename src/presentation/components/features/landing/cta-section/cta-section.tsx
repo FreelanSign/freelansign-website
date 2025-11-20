@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function CTASection() {
   return (
     <section className="relative py-20 overflow-hidden">
-      {/* Fond dégradé multi-couleurs */}
+  
       <div className="pointer-events-none absolute inset-0">
         <div
           className="absolute top-0 left-0 w-full h-full opacity-10"
@@ -41,10 +41,10 @@ export default function CTASection() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[color-mix(in_oklab,var(--accent),var(--brand)_30%)] px-8 py-4 text-white text-lg font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] ] px-8 py-4 text-white text-lg font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-100"
             >
               Rejoindre l'accès anticipé
-              <span className="group-hover:translate-x-1 transition-transform">
+              <span className="group-hover:translate-x-1 transition-transform duration-100">
                 →
               </span>
             </Link>
