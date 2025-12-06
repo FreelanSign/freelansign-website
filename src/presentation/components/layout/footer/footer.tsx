@@ -19,28 +19,28 @@ export default function Footer() {
             <h4 className="font-semibold text-gray-900 mb-1">Navigation</h4>
             <Link
               href="/blog"
-              className="opacity-75 hover:text-accent hover:opacity-100 transition-all"
+              className="opacity-75 hover:text-accent hover:opacity-100 transition-all duration-100"
             >
               Blog
             </Link>
             <Link
               href="/contact"
-              className="opacity-75 hover:text-accent hover:opacity-100 transition-all"
+              className="opacity-75 hover:text-accent hover:opacity-100 transition-all duration-100"
             >
               Contact
             </Link>
-            <a
-              href="#pricing"
-              className="opacity-75 hover:text-accent hover:opacity-100 transition-all"
+            <Link
+              href="/#pricing"
+              className="opacity-75 hover:text-accent hover:opacity-100 transition-all duration-100"
             >
               Tarifs
-            </a>
+            </Link>
           </nav>
           <div>
             <h4 className="font-semibold text-gray-900 mb-3">Rejoins-nous</h4>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[color-mix(in_oklab,var(--accent),var(--brand)_30%)] px-4 py-2 text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2 text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all duration-100"
             >
               Accès anticipé
               <span>→</span>
