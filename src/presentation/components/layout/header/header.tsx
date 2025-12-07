@@ -1,20 +1,20 @@
 "use client";
-import Link from "next/link";
-import { useState, useEffect } from "react";
 import Logo from "@/presentation/components/shared/logo/logo";
+import Badge from "@/presentation/components/ui/badge/badge";
 import {
   motion,
-  useScroll,
   useMotionValueEvent,
-  useReducedMotion,
-  type Variants,
+  useScroll,
   type Transition,
+  type Variants,
 } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const nav = [
-  { href: "/#features", label: "Produit" },
-  { href: "/#pricing", label: "Tarifs" },
-  { href: "/blog", label: "Blog" },
+  { href: "/produit", label: "Produit" },
+  { href: "/#features", label: "Fonctionnalités" },
+  { href: "/#beta", label: "Bêta" },
 ];
 
 const EASE_LINEAR: Transition["ease"] = [0, 0, 1, 1];
@@ -23,7 +23,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const prefersReduced = useReducedMotion();
   const { scrollY } = useScroll();
 
 
@@ -65,7 +64,10 @@ export default function Header() {
                    will-change-transform"
       >
         <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-          <Logo />
+          <div className="flex items-center gap-3">
+            <Logo />
+            <Badge variant="beta" size="sm">Bêta</Badge>
+          </div>
           <nav className="hidden md:flex items-center gap-8">
             {nav.map((i) => (
               <Link
@@ -78,9 +80,9 @@ export default function Header() {
             ))}
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-white font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-100"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[color-mix(in_oklab,var(--accent),var(--brand)_20%)] px-5 py-2.5 text-white font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-100"
             >
-              Accès anticipé <span>→</span>
+              Rejoindre la bêta <span>→</span>
             </Link>
           </nav>
         </div>
@@ -119,8 +121,6 @@ export default function Header() {
           aria-modal="true"
         >
           <div className="px-6 pt-[72px] pb-6 space-y-4">
-            {" "}
-            {/* marge top pour ne pas passer sous le bouton */}
             {nav.map((i) => (
               <Link
                 key={i.href}
@@ -138,7 +138,7 @@ export default function Header() {
                          px-5 py-2.5 text-white font-semibold"
               onClick={() => setOpen(false)}
             >
-              Accès anticipé <span>→</span>
+              Rejoindre la bêta <span>→</span>
             </Link>
           </div>
         </div>
