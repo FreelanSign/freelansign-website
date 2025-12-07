@@ -1,11 +1,28 @@
 import "@/app/globals.css";
-import type { Metadata } from "next";
-import Header from "@/presentation/components/layout/header/header";
 import Footer from "@/presentation/components/layout/footer/footer";
+import Header from "@/presentation/components/layout/header/header";
 
-export const metadata: Metadata = {
-  title: "FreelanSign — Des devis et signatures en minutes",
+export const metadata = {
+  title: "FreelanSign — Vos devis professionnels en quelques minutes",
   description: "Le toolkit des freelances pour automatiser devis, signature et facturation.",
+  metadataBase: new URL("https://freelansign.fr"),
+  openGraph: {
+    title: "FreelanSign — Vos devis professionnels en quelques minutes",
+    description: "Le toolkit des freelances pour automatiser devis, signature et facturation.",
+    type: "website",
+    locale: "fr_FR",
+    siteName: "FreelanSign",
+    images: [
+      {
+        url: "./public/brand/logo.png",
+        width: 700,
+        height: 700,
+        alt: "FreelanSign — Vos devis professionnels en quelques minutes",
+      },
+    ],
+    authors: ["Bertrand Renaudin"],
+  },
+
 };
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
