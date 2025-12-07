@@ -11,6 +11,10 @@ const activityTypes = [
   "Autre",
 ];
 
+import { EmailJSContactRepository } from "@/infrastructure/repositories/emailjs-contact.repository";
+
+const repository = new EmailJSContactRepository();
+
 export default function ContactPage() {
     const [loading, setLoading] = useState(false);
     const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -18,21 +22,13 @@ export default function ContactPage() {
         const formData = new FormData(e.currentTarget);
         setLoading(true);
         try {
-            const response = await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name: formData.get("name"),
-                    email: formData.get("email"),
-                    activity: formData.get("activity"),
-                    message: formData.get("message"),
-                }),
+            await repository.sendContactForm({
+                name: formData.get("name") as string,
+                email: formData.get("email") as string,
+                activity: formData.get("activity") as string,
+                message: formData.get("message") as string,
             });
-            if (!response.ok) {
-                throw new Error("Failed to send email");
-            }
+
             toast.success("Demande envoyée avec succès ! Nous vous recontacterons rapidement.");
             e.currentTarget.reset();
         } catch (error) {
