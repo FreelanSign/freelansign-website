@@ -1,12 +1,12 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
       className={`inline-flex items-center gap-2 ${className}`}
-      aria-label="FreelanSign, retour à l'accueil"
+      aria-label="FreelanSign, retour à l&apos;accueil"
     >
       {/* Logo image */}
       <Image
@@ -21,11 +21,6 @@ export default function Logo({ className }: { className?: string }) {
 
       {/* Texte optionnel (supprimé ou laissé selon ton choix) */}
       {/* <span className="font-bold tracking-tight">FreelanSign</span> */}
-
-      {/* Badge beta (tu peux le garder ou le retirer) */}
-      <span className="ml-1 text-xs px-1.5 py-0.5 rounded-md bg-[color-mix(in_oklab,var(--brand),white_85%)] text-brand border border-brand/20">
-        beta
-      </span>
     </Link>
   );
 }

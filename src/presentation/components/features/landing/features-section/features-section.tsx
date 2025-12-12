@@ -2,9 +2,9 @@
 
 import {
   motion,
-  type Variants,
   type Transition,
   useReducedMotion,
+  type Variants,
 } from "framer-motion";
 import FeatureCard from "./FeaturesCards";
 
@@ -193,7 +193,7 @@ export default function FeaturesSection() {
               <span className="text-base" aria-hidden>
                 ⚖️
               </span>
-              <span className="truncate">100% légal (CGU/CGV)</span>
+              <span className="truncate">CGV & CGU toujours à jour</span>
             </div>
           </div>
         </div>
@@ -286,11 +286,10 @@ export default function FeaturesSection() {
         >
           <FeatureCard
             icon={<IconScale />}
-            title="100% légal (CGU/CGV)"
+            title="CGV & CGU toujours à jour"
             color="success"
           >
-            Gestion des CGU &amp; CGV centralisée, clauses standardisées et mise
-            à jour facilitée pour rester conforme.
+            Modèles rédigés pour les freelances français, alignés avec les obligations courantes. Mise à jour centralisée pour suivre l&apos;évolution du cadre légal.
           </FeatureCard>
         </motion.div>
       </motion.div>

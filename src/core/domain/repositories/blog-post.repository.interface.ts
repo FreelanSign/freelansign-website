@@ -1,5 +1,10 @@
 import { BlogPost } from "../entities/blog-post.entity";
 
+export interface IBlogPostRepository {
+    getAll(): Promise<BlogPost[]>;
+    getBySlug(slug: string): Promise<BlogPost | null>;
+}
+
 export class GetAllPostsUseCase {
     constructor(private repo: IBlogPostRepository) {}
     async execute(){

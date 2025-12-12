@@ -1,8 +1,8 @@
-import fs from "node:fs/promises";
-import matter from "gray-matter";
-import path from "path";
+import { BlogPost, type BlogFrontmatter } from "@/core/domain/entities/blog-post.entity";
 import { Slug } from "@/core/domain/value-objects/slug.vo";
-import { BlogPost } from "@/core/domain/entities/blog-post.entity";
+import matter from "gray-matter";
+import fs from "node:fs/promises";
+import path from "path";
 
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
@@ -14,7 +14,7 @@ export class FileSystemBlogPostRepository {
             const raw = await fs.readFile(path.join(CONTENT_DIR, file), "utf-8");
             const { data, content } = matter(raw);
             const slug = Slug.from(file.replace(/\.md$/, "")).value;
-            return new BlogPost(slug, data as any, content);
+            return new BlogPost(slug, data as BlogFrontmatter, content);
         }));
         return posts;
     }
@@ -24,8 +24,8 @@ export class FileSystemBlogPostRepository {
         try {
             const raw = await fs.readFile(full, "utf-8");
             const { data, content } = matter(raw);
-            return new BlogPost(slug, data as any, content);
-        } catch (error) {
+            return new BlogPost(slug, data as BlogFrontmatter, content);
+        } catch {
             throw new Error(`Post not found: ${slug}`);
         }
     }

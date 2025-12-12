@@ -1,13 +1,13 @@
 "use client";
-import Link from "next/link";
 import {
   motion,
-  type Variants,
   type Transition,
   useReducedMotion,
   useScroll,
   useTransform,
+  type Variants,
 } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 
 const EASE_SOFT: Transition["ease"] = [0.16, 1, 0.3, 1];
@@ -201,23 +201,22 @@ export default function Hero() {
           variants={fadeUp}
           className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
         >
-          Des <span className="text-brand">devis</span> et{" "}
-          <span className="text-accent">signatures</span>
+          Vos <span className="text-brand">devis professionnels</span>
           <br className="hidden md:block" />
-          en minutes, pas en heures.
+          en quelques <span className="text-accent">minutes</span>.
         </motion.h1>
 
         <motion.p
           variants={fadeUpSlow}
           className="mt-10 text-lg md:text-xl opacity-80 max-w-3xl leading-relaxed"
         >
-          FreelanSign vous accompagne dans la création, la signature et le suivi
-          de vos devis.
+          FreelanSign simplifie votre administratif : créez, personnalisez et
+          envoyez vos devis conformes à la réglementation française.
           <br className="hidden sm:block" />
           <span className="font-semibold text-accent">
-            Gagne 5–10&nbsp;heures par mois
+            Rejoignez la bêta gratuite
           </span>{" "}
-          et garde l&apos;esprit libre.
+          et gagnez un temps précieux.
         </motion.p>
 
         <motion.div
@@ -228,16 +227,16 @@ export default function Hero() {
             href="/contact"
             className="group inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[var(--brand)] to-[color-mix(in_oklab,var(--brand),var(--accent)_5%)] px-8 py-3.5 text-base md:text-lg font-semibold text-white shadow-lg shadow-[color-mix(in_oklab,var(--brand),black_12%)] hover:shadow-xl hover:shadow-[color-mix(in_oklab,var(--brand),black_20%)] transition-transform duration-100 will-change-transform hover:-translate-y-1 hover:scale-[1.03]"
           >
-            Rejoindre l&apos;accès anticipé
+            Rejoindre la bêta gratuite
             <span className="ml-2 inline-flex items-center group-hover:translate-x-1.5 transition-transform duration-100">
               →
             </span>
           </Link>
           <Link
-            href="/#features"
+            href="/produit"
             className="inline-flex items-center justify-center rounded-xl border-2 border-gray-200 bg-white/80 backdrop-blur px-8 py-3.5 text-base md:text-lg font-semibold hover:border-accent hover:text-accent transition-[border-color,color,background-color] duration-100"
           >
-            Voir comment ça marche ?
+            Découvrir le produit
           </Link>
         </motion.div>
 
@@ -245,6 +244,10 @@ export default function Hero() {
           variants={fadeUp}
           className="mt-14 md:mt-16 flex flex-wrap items-center gap-4 md:gap-8 text-xs md:text-sm opacity-70"
         >
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-[var(--accent)]/10 to-[var(--brand)]/10 text-[var(--accent)] font-semibold text-sm">
+            <span className="animate-pulse">●</span>
+            30 places en bêta
+          </span>
           <span className="flex items-center gap-1.5">
             <svg
               className="w-4 h-4 text-success"
@@ -271,7 +274,7 @@ export default function Hero() {
                 clipRule="evenodd"
               />
             </svg>
-            Données hébergées en France
+            Hébergé au sein de l&apos;UE
           </span>
         </motion.div>
       </motion.div>

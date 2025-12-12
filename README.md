@@ -1,15 +1,14 @@
 # FreelanSign — Site vitrine (Next.js + Tailwind v4)
 
-> **Des devis et signatures en minutes, pas en heures.**
+> **Vos devis professionnels en quelques minutes**
 
-Site marketing + blog + contact pour FreelanSign, construit en **Next.js (App Router)**, **TypeScript** et **Tailwind v4**, avec une architecture **Clean Architecture**.
+Site marketing + contact pour FreelanSign, construit en **Next.js (App Router)**, **TypeScript** et **Tailwind v4**, avec une architecture **Clean Architecture**.
 
 ---
 
 ## ✨ Fonctionnalités
 
 - **Landing page** sans screenshots (sections Hero, Features, Pricing, CTA)
-- **Blog Markdown** (Frontmatter YAML, rendu GFM)
 - **Formulaire de contact** via **EmailJS** (appel REST **côté serveur**)
 - **Mini CMS** local (`/admin`) : éditeur Markdown + preview (sans persistance pour l’instant)
 - **Clean Architecture** (domain/use-cases/infrastructure/presentation)
@@ -24,7 +23,6 @@ Site marketing + blog + contact pour FreelanSign, construit en **Next.js (App Ro
 - **Next.js 15+** (App Router, `src/`)
 - **TypeScript**
 - **Tailwind CSS v4** (`@tailwindcss/postcss`)
-- **gray-matter**, **react-markdown**, **remark-gfm**
 - **Zod** (validation)
 - **EmailJS** (REST API, server-side)
 
@@ -34,6 +32,9 @@ Node recommandé : **v20+** (LTS) ou **v22**.
 ## Développeurs
 
 [Bertrand Renaudin](https://github.com/bertrand2808)
+
+[Quentin Leduc](https://github.com/Novatekfull)
+
 ## License
 
 MIT © FreelanSign
