@@ -1,7 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion, type Transition, type Variants } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
+
+import accountCreationImg from "./assets/account-creation.png";
+import profileSetupImg from "./assets/profile-setup.png";
+import quoteCreationImg from "./assets/quote-creation.png";
+import quoteDownloadImg from "./assets/quote-download.png";
 
 const EASE_SOFT: Transition["ease"] = [0.16, 0.5, 0.3, 0.5];
 
@@ -52,67 +58,65 @@ const steps: ProductStep[] = [
     title: "Envoi et signature",
     description: "Exportez en PDF ou envoyez directement à vos clients pour signature électronique.",
     features: [
-      "Export PDF professionnel",
-      "Signature électronique eIDAS-ready",
-      "Suivi des statuts en temps réel",
+      "Export PDF professionnel"
     ],
     mockupType: "quote-final",
   },
 ];
 
-function MockupPlaceholder({ type }: { type: ProductStep["mockupType"] }) {
+function ProductMockup({ type }: { type: ProductStep["mockupType"] }) {
   const mockupConfig = {
     register: {
-      title: "Créer un compte",
-      color: "from-[var(--brand)]/20 to-[var(--brand)]/5",
-      icon: "👤",
+      image: accountCreationImg,
+      alt: "Interface de création de compte FreelanSign",
+      color: "from-[var(--brand)]/10 to-transparent",
     },
     account: {
-      title: "Mon profil",
-      color: "from-[var(--accent)]/20 to-[var(--accent)]/5",
-      icon: "⚙️",
+      image: profileSetupImg,
+      alt: "Configuration du profil professionnel",
+      color: "from-[var(--accent)]/10 to-transparent",
     },
     "quote-create": {
-      title: "Nouveau devis",
-      color: "from-[var(--brand)]/20 to-[var(--accent)]/5",
-      icon: "📝",
+      image: quoteCreationImg,
+      alt: "Interface de création de devis",
+      color: "from-[var(--brand)]/10 to-transparent",
     },
     "quote-final": {
-      title: "Devis finalisé",
-      color: "from-[var(--success)]/20 to-[var(--success)]/5",
-      icon: "✅",
+      image: quoteDownloadImg,
+      alt: "Finalisation et export du devis",
+      color: "from-[var(--success)]/10 to-transparent",
     },
   };
 
   const config = mockupConfig[type];
 
   return (
-    <div className={`relative rounded-2xl bg-gradient-to-br ${config.color} border-2 border-gray-100 shadow-lg overflow-hidden`}>
+    <div className={`relative rounded-2xl bg-linear-to-br ${config.color} border border-gray-100 shadow-2xl overflow-hidden group`}>
       {/* Browser chrome mockup */}
-      <div className="flex items-center gap-2 px-4 py-3 bg-gray-100/80 border-b border-gray-200">
+      <div className="flex items-center gap-2 px-4 py-3 bg-white/80 backdrop-blur-sm border-b border-gray-100">
         <div className="flex gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-red-400" />
-          <div className="w-3 h-3 rounded-full bg-yellow-400" />
-          <div className="w-3 h-3 rounded-full bg-green-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
         </div>
         <div className="flex-1 mx-4">
-          <div className="bg-white rounded-md px-3 py-1.5 text-sm text-gray-500 text-center">
+          <div className="bg-gray-50 rounded-md px-3 py-1 text-[10px] text-gray-400 font-medium text-center">
             app.freelansign.fr
           </div>
         </div>
       </div>
 
-      {/* Content area placeholder */}
-      <div className="p-8 min-h-[280px] flex flex-col items-center justify-center text-center">
-        <span className="text-5xl mb-4">{config.icon}</span>
-        <h4 className="font-bold text-lg text-gray-800 mb-2">{config.title}</h4>
-        <p className="text-sm text-gray-500 max-w-xs">
-          Capture d&apos;écran à venir
-        </p>
-        <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 text-xs text-gray-500 border border-gray-200">
-          <span className="animate-pulse">●</span>
-          Bientôt disponible
-        </div>
+      {/* Content area */}
+      <div className="relative aspect-16/10 overflow-hidden">
+        <Image
+          src={config.image}
+          alt={config.alt}
+          fill
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+          placeholder="blur"
+          priority={type === "register"}
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/5 to-transparent pointer-events-none" />
       </div>
     </div>
   );
@@ -152,17 +156,18 @@ export default function ProductShowcase() {
     <div className="min-h-screen">
       {/* Hero section */}
       <motion.section
+        id="produit"
         className="mx-auto max-w-7xl px-6 py-20 md:py-28 text-center"
         variants={sectionVariants}
         initial="hidden"
         animate="visible"
       >
-        <motion.div variants={itemVariants}>
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[var(--accent)] to-[color-mix(in_oklab,var(--accent),var(--brand)_30%)] text-white text-sm font-semibold mb-6">
+        {/* <motion.div variants={itemVariants}>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-linear-to-r from-[var(--accent)] to-[color-mix(in_oklab,var(--accent),var(--brand)_30%)] text-white text-sm font-semibold mb-6">
             <span className="animate-pulse">●</span>
             Bêta ouverte
           </span>
-        </motion.div>
+        </motion.div> */}
 
         <motion.h1
           variants={itemVariants}
@@ -179,15 +184,15 @@ export default function ProductShowcase() {
           conçue pour les freelances qui veulent gagner du temps.
         </motion.p>
 
-        <motion.div variants={itemVariants}>
+        {/* <motion.div variants={itemVariants}>
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brand)] to-[color-mix(in_oklab,var(--brand),var(--accent)_15%)] px-8 py-4 text-white text-lg font-bold shadow-lg hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-150"
+            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[var(--brand)] to-[color-mix(in_oklab,var(--brand),var(--accent)_15%)] px-8 py-4 text-white text-lg font-bold shadow-lg hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-150"
           >
             Rejoindre la bêta gratuite
             <span className="group-hover:translate-x-1 transition-transform duration-150">→</span>
           </Link>
-        </motion.div>
+        </motion.div> */}
       </motion.section>
 
       {/* Steps section */}
@@ -209,7 +214,7 @@ export default function ProductShowcase() {
               className={index % 2 === 1 ? "md:order-2" : ""}
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--accent)] text-white text-lg font-bold">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-linear-to-r from-[var(--brand)] to-[var(--accent)] text-white text-lg font-bold">
                   {step.step}
                 </span>
                 <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
@@ -237,12 +242,11 @@ export default function ProductShowcase() {
               </ul>
             </motion.div>
 
-            {/* Mockup */}
             <motion.div
               variants={itemVariants}
               className={index % 2 === 1 ? "md:order-1" : ""}
             >
-              <MockupPlaceholder type={step.mockupType} />
+              <ProductMockup type={step.mockupType} />
             </motion.div>
           </motion.div>
         ))}
@@ -258,9 +262,9 @@ export default function ProductShowcase() {
       >
         <motion.div
           variants={itemVariants}
-          className="rounded-3xl border-2 border-gray-100 bg-gradient-to-br from-white to-[color-mix(in_oklab,var(--brand),white_95%)] p-12 text-center shadow-xl"
+          className="rounded-3xl border-2 border-gray-100 bg-linear-to-br from-white to-[color-mix(in_oklab,var(--brand),white_95%)] p-12 text-center shadow-xl"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[var(--accent)]/10 to-[var(--brand)]/10 text-[var(--accent)] text-sm font-semibold mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-linear-to-r from-[var(--accent)]/10 to-[var(--brand)]/10 text-[var(--accent)] text-sm font-semibold mb-6">
             <span className="animate-pulse">●</span>
             30 places disponibles
           </span>
@@ -275,7 +279,7 @@ export default function ProductShowcase() {
 
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brand)] to-[color-mix(in_oklab,var(--brand),var(--accent)_15%)] px-8 py-4 text-white text-lg font-bold shadow-lg hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-150"
+            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[var(--brand)] to-[color-mix(in_oklab,var(--brand),var(--accent)_15%)] px-8 py-4 text-white text-lg font-bold shadow-lg hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-150"
           >
             Rejoindre la bêta maintenant
             <span className="group-hover:translate-x-1 transition-transform duration-150">→</span>

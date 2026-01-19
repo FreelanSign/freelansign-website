@@ -12,8 +12,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const nav = [
-  { href: "/produit", label: "Produit" },
-  { href: "/#features", label: "Fonctionnalités" },
+  { href: "/#produit", label: "Produit" },
+  // { href: "/#features", label: "Fonctionnalités" },
   { href: "/#beta", label: "Bêta" },
 ];
 
