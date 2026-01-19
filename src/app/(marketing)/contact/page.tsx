@@ -19,7 +19,8 @@ export default function ContactPage() {
     const [loading, setLoading] = useState(false);
     const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const formData = new FormData(e.currentTarget);
+        const form = e.currentTarget;
+        const formData = new FormData(form);
         setLoading(true);
         try {
             await repository.sendContactForm({
@@ -30,7 +31,7 @@ export default function ContactPage() {
             });
 
             toast.success("Demande envoyée avec succès ! Nous vous recontacterons rapidement.");
-            e.currentTarget.reset();
+            form.reset();
         } catch (error) {
             console.error(error);
             toast.error("Une erreur est survenue. Veuillez réessayer.");
@@ -44,7 +45,7 @@ export default function ContactPage() {
             <div className="w-full max-w-lg">
                 {/* Badge Beta */}
                 <div className="text-center mb-8">
-                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[var(--accent)] to-[color-mix(in_oklab,var(--accent),var(--brand)_30%)] text-white text-sm font-semibold mb-4">
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-linear-to-r from-(--accent) to-(--brand) text-white text-sm font-semibold mb-4">
                         <span className="animate-pulse">●</span>
                         30 places disponibles
                     </span>
@@ -68,7 +69,7 @@ export default function ContactPage() {
                                 name="name"
                                 required
                                 placeholder="Jean Dupont"
-                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[var(--brand)] focus:ring-0 focus:outline-none transition-colors"
+                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-(--brand) focus:ring-0 focus:outline-none transition-colors"
                             />
                         </div>
 
@@ -82,7 +83,7 @@ export default function ContactPage() {
                                 type="email"
                                 required
                                 placeholder="jean@monentreprise.fr"
-                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[var(--brand)] focus:ring-0 focus:outline-none transition-colors"
+                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-(--brand) focus:ring-0 focus:outline-none transition-colors"
                             />
                         </div>
 
@@ -94,7 +95,7 @@ export default function ContactPage() {
                                 id="activity"
                                 name="activity"
                                 required
-                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[var(--brand)] focus:ring-0 focus:outline-none transition-colors appearance-none cursor-pointer"
+                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-(--brand) focus:ring-0 focus:outline-none transition-colors appearance-none cursor-pointer"
                             >
                                 <option value="">Sélectionnez votre activité</option>
                                 {activityTypes.map((type) => (
@@ -112,14 +113,14 @@ export default function ContactPage() {
                                 name="message"
                                 placeholder="Décrivez vos besoins ou posez-nous une question..."
                                 rows={3}
-                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[var(--brand)] focus:ring-0 focus:outline-none transition-colors resize-none"
+                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-(--brand) focus:ring-0 focus:outline-none transition-colors resize-none"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brand)] to-[color-mix(in_oklab,var(--brand),var(--accent)_15%)] px-6 py-4 text-white font-bold shadow-lg hover:shadow-xl hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                            className="w-full flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-(--brand) to-(--accent) px-6 py-4 text-white font-bold shadow-lg hover:shadow-xl hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                         >
                             {loading ? (
                                 <>

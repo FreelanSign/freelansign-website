@@ -23,16 +23,10 @@ export default function Footer() {
           <nav className="grid gap-3 text-sm">
             <h4 className="font-semibold text-gray-900 mb-1">Navigation</h4>
             <Link
-              href="/produit"
+              href="/#produit"
               className="opacity-75 hover:text-accent hover:opacity-100 transition-all duration-100"
             >
               Produit
-            </Link>
-            <Link
-              href="/#features"
-              className="opacity-75 hover:text-accent hover:opacity-100 transition-all duration-100"
-            >
-              Fonctionnalités
             </Link>
             <Link
               href="/contact"

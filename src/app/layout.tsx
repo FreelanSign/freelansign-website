@@ -1,5 +1,6 @@
-import "./globals.css";
 import type { Metadata } from "next";
+import { Toaster } from "react-hot-toast";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "FreelanSign — Le toolkit des freelances",
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className="min-h-dvh antialiased text-[var(--text)] bg-[var(--paper)]">{children}</body>
+      <body className="min-h-dvh antialiased text-(--text) bg-(--paper)">
+        {children}
+        <Toaster position="bottom-right" />
+      </body>
     </html>
   );
 }

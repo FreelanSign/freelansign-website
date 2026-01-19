@@ -233,7 +233,7 @@ export default function Hero() {
             </span>
           </Link>
           <Link
-            href="/produit"
+            href="/#produit"
             className="inline-flex items-center justify-center rounded-xl border-2 border-gray-200 bg-white/80 backdrop-blur px-8 py-3.5 text-base md:text-lg font-semibold hover:border-accent hover:text-accent transition-[border-color,color,background-color] duration-100"
           >
             Découvrir le produit
