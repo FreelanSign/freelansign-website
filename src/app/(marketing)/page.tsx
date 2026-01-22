@@ -1,16 +1,13 @@
-import BetaSection from "@/presentation/components/features/landing/beta-section/beta-section";
-import CTASection from "@/presentation/components/features/landing/cta-section/cta-section";
-import Hero from "@/presentation/components/features/landing/hero-section/hero-section";
-import ProductShowcase from "@/presentation/components/features/product/product-showcase";
+import LiveDemoSection from "@/presentation/components/features/landing/live-demo-section/live-demo-section";
+import HeroV3 from "@/presentation/components/features/landing/hero-section/hero-section-v3";
+import ProductShowcaseV3 from "@/presentation/components/features/product/product-showcase-v3";
 
 export default function Page() {
   return (
     <>
-      <Hero />
-      {/* <FeaturesSection /> */}
-      <ProductShowcase />
-      <BetaSection />
-      <CTASection />
+      <HeroV3 />
+      <LiveDemoSection />
+      <ProductShowcaseV3 />
     </>
   );
 }

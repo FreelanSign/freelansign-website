@@ -2,11 +2,11 @@
 import Logo from "@/presentation/components/shared/logo/logo";
 import Badge from "@/presentation/components/ui/badge/badge";
 import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  type Transition,
-  type Variants,
+    motion,
+    useMotionValueEvent,
+    useScroll,
+    type Transition,
+    type Variants,
 } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -65,7 +65,9 @@ export default function Header() {
       >
         <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Logo />
+            <Link href="/" className="flex items-center">
+              <Logo />
+            </Link>
             <Badge variant="beta" size="sm">Bêta</Badge>
           </div>
           <nav className="hidden md:flex items-center gap-8">
