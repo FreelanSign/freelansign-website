@@ -13,8 +13,9 @@ export default function HeroV3() {
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [0, -150]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
+  // Less aggressive opacity fade - only fade to 0.6 instead of 0 for better mobile readability
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.6]);
+  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 0.98]);
 
   return (
     <section
@@ -195,11 +196,11 @@ export default function HeroV3() {
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="p-6 rounded-2xl border border-gray-800 bg-gray-900/30 backdrop-blur-sm hover:border-[#03C975]/30 transition-colors">
+                <div className="p-6 rounded-2xl border border-gray-800 bg-gray-900/60 backdrop-blur-sm hover:border-[#03C975]/30 transition-colors">
                   <div className="text-3xl font-bold text-[#03C975] mb-2">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-400">{stat.label}</div>
+                  <div className="text-sm text-gray-300">{stat.label}</div>
                 </div>
                 <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#03C975]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur-xl" />
               </motion.div>
