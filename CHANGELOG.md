@@ -1,0 +1,63 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-01-23
+
+### Breaking Changes
+
+- **UI Redesign**: Complete redesign of marketing website with new landing page sections, updated header/footer, and redesigned navigation
+- **Contact Form Migration**: Contact form submission migrated from API route to client-side EmailJS integration (breaking change for API consumers)
+- **Blog Content Removed**: Blog-related content removed from production deployment
+
+### Features
+
+- Add product page and beta signup form functionality
+- Redesign marketing website with new landing page sections, updated header/footer, and beta signup form
+- Implement toast notifications for user feedback
+- Replace generic features section with product showcase component displaying visual application mockups
+- Enhance marketing layout metadata with Open Graph properties and improved title tags
+- Integrate Tailwind CSS variable syntax updates and refined color palette
+- Update product links to anchor navigation
+- SEO Implementation:
+  - Add `robots.txt` for search engine guidance
+  - Implement dynamic sitemap generation (`sitemap.ts`)
+  - Add canonical URLs support
+  - Add structured data (Organization, WebSite, BlogPosting schemas)
+- Vercel deployment configuration:
+  - Create `vercel.json` with production settings
+  - Setup Next.js configuration for production builds
+  - Build optimization and asset caching headers
+- Production-Ready Deployment (closes #3):
+  - Security headers implementation (CSP, HSTS, X-Frame-Options, X-Content-Type-Options)
+  - Error boundary pages (error.tsx, global-error.tsx, not-found.tsx)
+  - Performance optimization with improved logo size
+  - Ready for `freelansign.fr` domain deployment
+
+### Bug Fixes
+
+- Fix laggy animations in components
+- Remove blog-related content from production build
+- Optimize logo size from 1.3MB to production-ready dimensions
+- Improve sitemap generation and accessibility
+
+### Technical Updates
+
+- Update Next.js configuration for production deployment
+- Setup Vercel configuration for production environment
+- Optimize build process for production
+- Migrate font loading to `next/font`
+- Implement proper error handling with error boundaries
+
+### Notes
+
+This release represents a major milestone, transforming the website from beta to production-ready. The complete UI redesign aligns with the Vercel Deployment Plan (issue #3), introducing a modern, user-focused interface with improved performance and SEO capabilities.
+
+---
+
+## [0.1.0] - 2025-11-20
+
+Initial release of FreelanSign marketing website.
