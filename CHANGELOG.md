@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-01-23
+
+### Features
+
+- **RGPD & Legal Compliance**:
+  - Add comprehensive mentions légales (legal notices) page with company information, hosting details, and IP rights
+  - Implement politique de confidentialité (privacy policy) with full GDPR compliance
+  - Implement no-cookies banner component with transparent privacy messaging and session-based dismissal
+  - Add LegalPageLayout component with elegant dark theme typography for legal content
+  - Create reusable legal page content components with environment variable configuration
+  - Update footer with proper links to legal pages (mentions-legales and politique-confidentialite)
+  - Add both legal pages to sitemap with yearly update frequency
+  - Update site configuration with .fr domain
+  - Update organization structured data with founding date and contact information
+
+All pages are fully RGPD-compliant, support environment variable configuration for company details, and include proper metadata for SEO.
+
+---
+
 ## [1.0.0] - 2026-01-23
 
 ### Breaking Changes

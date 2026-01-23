@@ -2,6 +2,7 @@ import "@/app/globals.css";
 import FooterV2 from "@/presentation/components/layout/footer/footer-v2";
 import HeaderV2 from "@/presentation/components/layout/header/header-v2";
 import GrainOverlay from "@/presentation/components/ui/grain-overlay/grain-overlay";
+import NoCookiesBanner from "@/presentation/components/features/legal/no-cookies-banner";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 
 export const metadata = {
@@ -76,6 +77,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         <HeaderV2 />
         <main className="flex-1">{children}</main>
         <FooterV2 />
+        <NoCookiesBanner />
       </div>
     </>
   );
