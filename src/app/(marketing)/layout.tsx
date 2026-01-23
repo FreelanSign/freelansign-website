@@ -2,6 +2,7 @@ import "@/app/globals.css";
 import FooterV2 from "@/presentation/components/layout/footer/footer-v2";
 import HeaderV2 from "@/presentation/components/layout/header/header-v2";
 import GrainOverlay from "@/presentation/components/ui/grain-overlay/grain-overlay";
+import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 
 export const metadata = {
   title: "FreelanSign — Devis conformes en minutes pour freelances",
@@ -15,6 +16,9 @@ export const metadata = {
     "gestion administrative freelance",
     "outil freelance",
     "SaaS freelance France",
+    "devis conforme",
+    "automatiser administratif freelance",
+    "template devis freelance",
   ],
   openGraph: {
     title: "FreelanSign — Devis conformes en minutes",
@@ -43,16 +47,36 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    }
+  },
+  alternates: {
+    canonical: '/',
   },
 };
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--paper)] text-[var(--text)]">
-      <GrainOverlay />
-      <HeaderV2 />
-      <main className="flex-1">{children}</main>
-      <FooterV2 />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <div className="min-h-dvh flex flex-col bg-[var(--paper)] text-[var(--text)]">
+        <GrainOverlay />
+        <HeaderV2 />
+        <main className="flex-1">{children}</main>
+        <FooterV2 />
+      </div>
+    </>
   );
 }
