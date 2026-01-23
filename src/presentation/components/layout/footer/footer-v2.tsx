@@ -116,10 +116,10 @@ export default function FooterV2() {
           </p>
 
           <div className="flex items-center gap-6 text-sm text-gray-500">
-            <Link href="/contact" className="hover:text-[#03C975] transition-colors">
+            <Link href="/legal/mentions-legales" className="hover:text-[#03C975] transition-colors">
               Mentions légales
             </Link>
-            <Link href="/contact" className="hover:text-[#03C975] transition-colors">
+            <Link href="/legal/politique-confidentialite" className="hover:text-[#03C975] transition-colors">
               Confidentialité
             </Link>
           </div>
