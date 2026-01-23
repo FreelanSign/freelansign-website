@@ -1,11 +1,17 @@
-import Link from "next/link";
+import Image from "next/image";
 
 export default function Logo({ className }: { className?: string }) {
-    return (
-        <Link href="/" className={`inline-flex items-center gap-2 ${className}`} aria-label="FreelanSign, retour à l'accueil">
-            <span className="inline-block h-6 w-6 rounded-lg bg-brand border border-[var(--icon-border)] shadow-sm" />
-            <span className="font-bold tracking-tight">FreelanSign</span>
-            <span className="ml-1 text-xs px-1.5 py-0.5 rounded-md bg-[color-mix(in_oklab,var(--brand),white_85%)] text-brand border border-brand/20">beta</span>
-        </Link>
-    )
+  return (
+    <div className="flex items-center mr-16 h-10 overflow-visible">
+      <Image
+        src="/brand/logo.png"
+        alt="FreelanSign"
+        width={320}
+        height={320}
+        priority
+        sizes="(max-width: 768px) 120px, 200px"
+        className={`h-10 w-auto object-contain scale-[2.2] origin-left ${className || ""}`}
+      />
+    </div>
+  );
 }

@@ -1,5 +1,21 @@
-import "./globals.css";
 import type { Metadata } from "next";
+import { Inter, Outfit } from "next/font/google";
+import { Toaster } from "react-hot-toast";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "FreelanSign — Le toolkit des freelances",
@@ -9,7 +25,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className="min-h-dvh antialiased text-[var(--text)] bg-[var(--paper)]">{children}</body>
+      <body className={`min-h-dvh antialiased text-(--text) bg-(--paper) ${inter.variable} ${outfit.variable} ${inter.className}`}>
+        {children}
+        <Toaster position="bottom-right" />
+      </body>
     </html>
   );
 }

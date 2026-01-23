@@ -1,13 +1,14 @@
-import MarkdownEditor from "@/presentation/components/features/blog/markdown-editor/markdown-editor";
-
 export default function Admin() {
     return (
-        <main className="mx-auto max-w-6xl p-6 space-y-6">
-            <h1 className="text-2xl font-bold">CMS (local) - Éditeur Markdown</h1>
-            <MarkdownEditor />
-            <p className="text-sm opacity-70">
-                (Persistance à venir - pour l'instant, copy/paste le Markdown dans des fichiers sous <code className="mx-1">content/blog</code> et commit.)
-            </p>
+        <main className="min-h-screen flex items-center justify-center bg-[var(--paper)] p-6">
+            <div className="text-center max-w-md">
+                <h1 className="text-4xl font-bold text-[var(--dark)] mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                    Admin
+                </h1>
+                <p className="text-lg text-[var(--text-light)]">
+                    Zone d'administration
+                </p>
+            </div>
         </main>
     )
 }
