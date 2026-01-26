@@ -1,6 +1,5 @@
 "use client";
 
-import Card3D from "@/presentation/components/ui/card-3d/card-3d";
 import TextReveal from "@/presentation/components/ui/text-reveal/text-reveal";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -85,6 +84,7 @@ export default function ProductShowcaseV3() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#03C975]/5 border border-[#03C975]/10 text-[#03C975] text-sm font-semibold mb-8"
+            style={{ fontFamily: 'var(--font-playfair)' }}
           >
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
@@ -101,8 +101,8 @@ export default function ProductShowcaseV3() {
           </TextReveal>
 
           <TextReveal delay={0.1}>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Une solution pensée pour les freelances qui veulent passer moins de temps sur l'administratif.
+            <p className="text-xl text-gray-600 leading-relaxed font-sans">
+              Une solution pensée pour ceux qui veulent passer moins de temps sur l'administratif.
             </p>
           </TextReveal>
         </div>
@@ -122,8 +122,8 @@ export default function ProductShowcaseV3() {
                 <div className="text-[#03C975] mb-4 group-hover:scale-110 transition-transform">
                   {feature.icon}
                 </div>
-                <h3 className="text-lg font-bold mb-3 text-[#0a0a0a]">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed text-sm">{feature.description}</p>
+                <h3 className="text-lg font-bold mb-3 text-[#0a0a0a]" style={{ fontFamily: 'var(--font-playfair)' }}>{feature.title}</h3>
+                <p className="text-gray-600 leading-relaxed text-sm font-sans">{feature.description}</p>
               </div>
             </motion.div>
           ))}
@@ -145,17 +145,17 @@ export default function ProductShowcaseV3() {
               {/* Text content */}
               <div className={index % 2 === 1 ? "md:order-2" : ""}>
                 <div className="inline-flex items-center gap-3 mb-6">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-[#03C975] text-black font-bold text-lg">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-[#03C975] text-black font-bold text-lg font-sans">
                     {screenshot.step}
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 font-medium">Étape {screenshot.step}</div>
-                    <div className="text-2xl font-bold text-[#0a0a0a]">{screenshot.label}</div>
+                    <div className="text-sm text-gray-500 font-medium font-sans">Étape {screenshot.step}</div>
+                    <div className="text-2xl font-bold text-[#0a0a0a]" style={{ fontFamily: 'var(--font-playfair)' }}>{screenshot.label}</div>
                   </div>
                 </div>
 
-                <p className="text-lg text-gray-600 leading-relaxed">
-                  {index === 0 && "Créez votre compte en quelques secondes. Simple, rapide, efficace."}
+                <p className="text-lg text-gray-600 leading-relaxed font-sans">
+                  {index === 0 && "Créez votre compte en quelques secondes. Simple, rapide ET efficace."}
                   {index === 1 && "Configurez votre profil professionnel avec votre logo et vos informations."}
                   {index === 2 && "Générez des devis personnalisés avec notre éditeur intuitif."}
                   {index === 3 && "Exportez et envoyez vos devis en un clic. PDF professionnel inclus."}
@@ -164,7 +164,7 @@ export default function ProductShowcaseV3() {
 
               {/* Screenshot */}
               <div className={index % 2 === 1 ? "md:order-1" : ""}>
-                <Card3D className="group relative rounded-2xl overflow-hidden bg-white border border-gray-200 hover:border-[#03C975] transition-all shadow-xl">
+                <div className="group relative rounded-2xl overflow-hidden bg-white border border-gray-200 hover:border-[#03C975] transition-all shadow-xl">
                   {/* Browser chrome élégant */}
                   <div className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200">
                     <div className="flex gap-2">
@@ -185,11 +185,11 @@ export default function ProductShowcaseV3() {
                       src={screenshot.image}
                       alt={`Capture d'écran - ${screenshot.label}`}
                       fill
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      className="object-cover object-top"
                       placeholder="blur"
                     />
                   </div>
-                </Card3D>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -228,19 +228,19 @@ export default function ProductShowcaseV3() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight" style={{ fontFamily: 'var(--font-playfair)' }}>
                 Prêt à <span className="text-[#03C975]">transformer</span>
                 <br />
                 votre workflow ?
               </h2>
 
-              <p className="text-xl text-gray-400 mb-10">
-                Rejoignez les freelances qui simplifient leur administratif avec FreelanSign.
+              <p className="text-xl text-gray-400 mb-10 font-sans">
+                Rejoignez une communauté convaincue : passez à FreelanSign pour un administratif enfin simplifié.
               </p>
 
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-[#03C975] text-black font-bold text-lg hover:shadow-2xl hover:shadow-[#03C975]/20 transition-all"
+                className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-[#03C975] text-black font-bold text-lg hover:shadow-2xl hover:shadow-[#03C975]/20 transition-all font-sans"
               >
                 Rejoindre la bêta gratuite
                 <motion.svg
@@ -260,7 +260,7 @@ export default function ProductShowcaseV3() {
                 </motion.svg>
               </Link>
 
-              <p className="mt-6 text-sm text-gray-500">
+              <p className="mt-6 text-sm text-gray-500 font-sans">
                 Sans carte bancaire · Accès complet · 30 places disponibles
               </p>
             </motion.div>
