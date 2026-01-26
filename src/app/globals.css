@@ -29,7 +29,7 @@ html, body {
 
 /* Display font for headings */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Playfair Display', serif;
   letter-spacing: -0.02em;
 }
 

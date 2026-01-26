@@ -8,11 +8,11 @@ import {
   type Variants,
 } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const nav = [
   { href: "/#produit", label: "Produit" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export default function HeaderV2() {
@@ -21,6 +21,7 @@ export default function HeaderV2() {
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { scrollY } = useScroll();
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
@@ -59,12 +60,24 @@ export default function HeaderV2() {
       >
         <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
           {/* Logo + Badge */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <Logo />
-            <span className="px-2.5 py-0.5 rounded-full bg-[#03C975]/10 border border-[#03C975]/20 text-[#03C975] text-xs font-bold tracking-wide group-hover:bg-[#03C975]/20 transition-colors">
-              BÊTA
-            </span>
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/" className="flex items-center gap-3 group">
+              <Logo />
+            </Link>
+
+            {/* Bouton retour discret (visible uniquement sur /contact, /legal/mentions-legales et /legal/politique-confidentialite) */}
+            {(pathname === "/contact" || pathname === "/legal/mentions-legales" || pathname === "/legal/politique-confidentialite") && (
+              <Link
+                href="/"
+                className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#03C975] transition-colors"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span>Retour</span>
+              </Link>
+            )}
+          </div>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
@@ -72,7 +85,11 @@ export default function HeaderV2() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="font-semibold text-gray-700 hover:text-[#03C975] transition-colors"
+                className={`font-semibold transition-colors ${
+                  item.href === "/#produit" && pathname === "/"
+                    ? "text-[#03C975]"
+                    : "text-gray-700 hover:text-[#03C975]"
+                }`}
               >
                 {item.label}
               </Link>

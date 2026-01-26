@@ -20,47 +20,11 @@ export default function HeroV3() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[100vh] flex items-center overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a] to-[#FAF8F5]"
+      className="relative min-h-[100vh] flex items-center overflow-hidden bg-gradient-to-b from-white via-[#FEFDFB] to-[#FAF8F5]"
     >
-      {/* Animated gradient orbs */}
-      <motion.div
-        className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px] opacity-30"
-        style={{
-          background: "radial-gradient(circle, #03C975 0%, transparent 70%)",
-          y,
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.4, 0.3],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-
-      <motion.div
-        className="absolute top-1/2 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px] opacity-20"
-        style={{
-          background: "radial-gradient(circle, #03C975 0%, transparent 70%)",
-          y: useTransform(scrollYProgress, [0, 1], [0, -100]),
-        }}
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.2, 0.3, 0.2],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-      />
-
       {/* Grid pattern overlay */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.02]"
         style={{
           backgroundImage: `
             linear-gradient(to right, #03C975 1px, transparent 1px),
@@ -75,28 +39,10 @@ export default function HeroV3() {
         style={{ opacity, scale }}
       >
         <div className="max-w-5xl">
-          {/* Badge animé */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-12"
-          >
-            <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#03C975]/5 border border-[#03C975]/10 backdrop-blur-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03C975] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#03C975]"></span>
-              </span>
-              <span className="text-sm font-semibold text-[#03C975] tracking-wide">
-                BÊTA OUVERTE — 30 PLACES
-              </span>
-            </div>
-          </motion.div>
-
           {/* Main heading avec animation sophistiquée */}
           <div className="space-y-6 mb-12">
             <TextReveal>
-              <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-tighter text-white">
+              <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-tighter text-[#0a0a0a]">
                 Devis professionnels
                 <br />
                 <span className="relative inline-block">
@@ -113,14 +59,32 @@ export default function HeroV3() {
             </TextReveal>
 
             <TextReveal delay={0.2}>
-              <p className="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-3xl font-light">
+              <p className="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
                 Générez des devis personnalisables avec mentions légales intégrées.{" "}
-                <span className="text-white font-medium">
-                  Suivez votre CA, téléchargez vos PDF, gagnez du temps.
+                <span className="text-[#0a0a0a] font-medium">
+                  Suivez votre CA, téléchargez vos PDF et gagnez du temps.
                 </span>
               </p>
             </TextReveal>
           </div>
+
+          {/* Bandeau Beta */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mb-8"
+          >
+            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-[#03C975]/10 border-2 border-[#03C975]/20 backdrop-blur-sm">
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-[#03C975]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                </svg>
+                <span className="text-base font-bold text-[#03C975]">La bêta est ouverte</span>
+              </div>
+              <span className="text-sm text-gray-600">30 places disponibles</span>
+            </div>
+          </motion.div>
 
           {/* CTAs avec animation au hover sophistiquée */}
           <motion.div
@@ -159,7 +123,7 @@ export default function HeroV3() {
 
             <Link
               href="/#produit"
-              className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl border-2 border-gray-700 text-white font-bold text-lg hover:border-[#03C975] hover:bg-[#03C975]/5 transition-all"
+              className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl border-2 border-gray-300 text-[#0a0a0a] font-bold text-lg hover:border-[#03C975] hover:bg-[#03C975]/5 transition-all"
             >
               Découvrir le produit
               <svg
@@ -196,11 +160,11 @@ export default function HeroV3() {
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="p-6 rounded-2xl border border-gray-800 bg-gray-900/60 backdrop-blur-sm hover:border-[#03C975]/30 transition-colors">
+                <div className="p-6 rounded-2xl border border-gray-200 bg-white backdrop-blur-sm hover:border-[#03C975]/30 transition-colors">
                   <div className="text-3xl font-bold text-[#03C975] mb-2">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-300">{stat.label}</div>
+                  <div className="text-sm text-gray-600">{stat.label}</div>
                 </div>
                 <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#03C975]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur-xl" />
               </motion.div>
@@ -212,7 +176,7 @@ export default function HeroV3() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-wrap items-center gap-6 mt-12 text-sm text-gray-300"
+            className="flex flex-wrap items-center gap-6 mt-12 text-sm text-gray-700"
           >
             <span className="flex items-center gap-2">
               <svg className="w-4 h-4 text-[#03C975]" fill="currentColor" viewBox="0 0 20 20">
@@ -261,7 +225,7 @@ export default function HeroV3() {
           className="flex flex-col items-center gap-3 text-gray-500"
         >
           <span className="text-xs uppercase tracking-widest font-medium">Découvrir</span>
-          <div className="w-6 h-10 rounded-full border-2 border-gray-700 flex items-start justify-center p-2">
+          <div className="w-6 h-10 rounded-full border-2 border-gray-300 flex items-start justify-center p-2">
             <motion.div
               className="w-1.5 h-1.5 rounded-full bg-[#03C975]"
               animate={{ y: [0, 12, 0] }}

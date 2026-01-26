@@ -63,7 +63,7 @@ export default function ContactFormV2() {
           </motion.div>
 
           <TextReveal>
-            <h1 className="text-5xl md:text-6xl font-black mb-6 text-[#0a0a0a] tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-black mb-6 text-[#0a0a0a] tracking-tight leading-[1.15] pb-2">
               Rejoindre la{" "}
               <span className="text-[#03C975]">bêta gratuite</span>
             </h1>
