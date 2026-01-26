@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-01-26
+
+### Features
+
+- **UI/UX Redesign**: Light theme redesign with improved readability
+  - Modern typography enhancements across all pages
+  - Updated color palette for better visual hierarchy
+  - Improved component styling and spacing
+  - Enhanced visual consistency throughout the application
+
+- **RGPD-Compliant Legal Pages**:
+  - Add comprehensive mentions légales (legal notices) page with company information, hosting details, and IP rights
+  - Implement politique de confidentialité (privacy policy) with full GDPR compliance
+  - Implement no-cookies banner component with transparent privacy messaging and session-based dismissal
+  - Add LegalPageLayout component with elegant typography for legal content
+  - Create reusable legal page content components with environment variable configuration
+  - Update footer with proper links to legal pages
+  - Add legal pages to sitemap with appropriate metadata
+  - Update site configuration with .fr domain
+  - Update organization structured data with founding date and contact information
+
+### Bug Fixes
+
+- Fix security alert in dependencies
+
+### Other
+
+- Remove npm lockfile and enforce pnpm package manager for consistency
+
+All pages are fully RGPD-compliant, support environment variable configuration for company details, and include proper metadata for SEO.
+
+---
+
 ## [1.1.1] - 2026-01-25
 
 ### Bug Fixes
