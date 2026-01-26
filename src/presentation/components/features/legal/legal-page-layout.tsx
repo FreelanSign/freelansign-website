@@ -14,29 +14,29 @@ export default function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
         {/* Header */}
-        <header className="mb-12 pb-8 border-b border-gray-800">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        <header className="mb-12 pb-8 border-b border-gray-200">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             {title}
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-600 text-sm font-medium">
             Dernière mise à jour : {lastUpdated}
           </p>
         </header>
 
         {/* Content */}
-        <article className="prose prose-invert prose-lg max-w-none">
+        <article className="prose prose-lg max-w-none">
           <style jsx global>{`
             .prose h2 {
-              color: #ffffff;
+              color: #111827;
               font-size: 1.875rem;
               font-weight: 700;
               margin-top: 3rem;
               margin-bottom: 1.5rem;
               padding-top: 1.5rem;
-              border-top: 1px solid rgb(31 41 55);
+              border-top: 1px solid #e5e7eb;
             }
 
             .prose h2:first-of-type {
@@ -54,7 +54,7 @@ export default function LegalPageLayout({
             }
 
             .prose h4 {
-              color: #d1d5db;
+              color: #374151;
               font-size: 1.25rem;
               font-weight: 600;
               margin-top: 1.5rem;
@@ -62,26 +62,31 @@ export default function LegalPageLayout({
             }
 
             .prose p {
-              color: #9ca3af;
+              color: #4b5563;
               line-height: 1.75;
               margin-bottom: 1.25rem;
             }
 
             .prose strong {
-              color: #e5e7eb;
+              color: #1f2937;
               font-weight: 600;
             }
 
             .prose ul,
             .prose ol {
-              color: #9ca3af;
+              color: #4b5563;
               margin-top: 1rem;
               margin-bottom: 1rem;
+              padding-left: 1.5rem;
             }
 
             .prose li {
               margin-top: 0.5rem;
               margin-bottom: 0.5rem;
+            }
+
+            .prose ul > li {
+              padding-left: 0.375rem;
             }
 
             .prose a {
@@ -90,18 +95,21 @@ export default function LegalPageLayout({
               text-decoration-color: rgba(3, 201, 117, 0.3);
               text-underline-offset: 2px;
               transition: all 0.2s;
+              font-weight: 500;
             }
 
             .prose a:hover {
               text-decoration-color: #03c975;
+              color: #029d5e;
             }
 
             .prose code {
-              background-color: rgb(31 41 55);
+              background-color: #f3f4f6;
               color: #03c975;
               padding: 0.125rem 0.375rem;
               border-radius: 0.25rem;
               font-size: 0.875em;
+              border: 1px solid #e5e7eb;
             }
 
             .prose table {
@@ -109,21 +117,24 @@ export default function LegalPageLayout({
               margin-top: 1.5rem;
               margin-bottom: 1.5rem;
               border-collapse: collapse;
+              border: 1px solid #e5e7eb;
+              border-radius: 0.5rem;
+              overflow: hidden;
             }
 
             .prose th {
-              background-color: rgb(31 41 55);
-              color: #ffffff;
+              background-color: #f9fafb;
+              color: #111827;
               font-weight: 600;
               padding: 0.75rem 1rem;
               text-align: left;
-              border: 1px solid rgb(55 65 81);
+              border: 1px solid #e5e7eb;
             }
 
             .prose td {
-              color: #9ca3af;
+              color: #4b5563;
               padding: 0.75rem 1rem;
-              border: 1px solid rgb(55 65 81);
+              border: 1px solid #e5e7eb;
             }
 
             .prose tr:hover td {
