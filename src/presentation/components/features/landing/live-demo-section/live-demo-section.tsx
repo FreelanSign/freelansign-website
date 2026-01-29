@@ -2,24 +2,27 @@
 
 import { motion } from "framer-motion";
 import { Briefcase, Check, CheckCircle2, Clock, Euro, FileText, User } from "lucide-react";
+import { useState } from "react";
 
 const demoSteps = [
-  { label: "Informations client", icon: User },
-  { label: "Prestations détaillées", icon: Briefcase },
-  { label: "Calculs automatiques", icon: Euro },
-  { label: "Mentions légales", icon: FileText },
-  { label: "Export PDF", icon: CheckCircle2 },
+  { id: "client", label: "Informations client", icon: User },
+  { id: "prestation", label: "Prestations détaillées", icon: Briefcase },
+  { id: "calculs", label: "Calculs automatiques", icon: Euro },
+  { id: "legals", label: "Mentions légales", icon: FileText },
+  { id: "export", label: "Export PDF", icon: CheckCircle2 },
 ];
 
 const liveData = [
-  { field: "CLIENT", value: "Startup Tech SAS", Icon: User },
-  { field: "PRESTATION", value: "Développement site web", Icon: Briefcase },
-  { field: "MONTANT HT", value: "3 500 €", Icon: Euro },
-  { field: "TVA (20%)", value: "700 €", Icon: FileText },
-  { field: "TOTAL TTC", value: "4 200 €", Icon: CheckCircle2 },
+  { id: "client", field: "CLIENT", value: "Startup Tech SAS", Icon: User },
+  { id: "prestation", field: "PRESTATION", value: "Développement site web", Icon: Briefcase },
+  { id: "calculs", field: "MONTANT HT", value: "3 500 €", Icon: Euro },
+  { id: "calculs", field: "TVA (20%)", value: "700 €", Icon: FileText },
+  { id: "calculs", field: "TOTAL TTC", value: "4 200 €", Icon: CheckCircle2 },
 ];
 
 export default function LiveDemoSection() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   return (
     <section className="relative bg-gradient-to-b from-gray-50 to-white py-20 md:py-32 overflow-hidden">
       {/* Subtle background decoration */}
@@ -69,17 +72,26 @@ export default function LiveDemoSection() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="space-y-3"
             >
-              {demoSteps.map((step, index) => {
+              {demoSteps.map((step) => {
                 const Icon = step.icon;
+                const isHovered = hoveredId === step.id;
                 return (
                   <div
-                    key={index}
-                    className="flex items-center gap-4 group"
+                    key={step.id}
+                    className="flex items-center gap-4 group cursor-default"
+                    onMouseEnter={() => setHoveredId(step.id)}
+                    onMouseLeave={() => setHoveredId(null)}
                   >
-                    <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#03C975]/10 text-[#03C975] group-hover:bg-[#03C975] group-hover:text-white transition-colors duration-300">
+                    <div className={`flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 ${
+                      isHovered
+                        ? "bg-[#03C975] text-white scale-110 shadow-lg shadow-[#03C975]/20"
+                        : "bg-[#03C975]/10 text-[#03C975] group-hover:bg-[#03C975]/20"
+                    }`}>
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-base font-medium text-gray-700">
+                    <span className={`text-base font-medium transition-colors duration-300 ${
+                      isHovered ? "text-[#03C975]" : "text-gray-700"
+                    }`}>
                       {step.label}
                     </span>
                   </div>
@@ -123,14 +135,25 @@ export default function LiveDemoSection() {
                 <div className="space-y-2.5">
                   {liveData.map((item, index) => {
                     const Icon = item.Icon;
+                    const isHovered = hoveredId === item.id;
                     return (
                       <div
                         key={index}
-                        className="flex items-center justify-between p-4 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-200 border border-gray-100"
+                        className={`flex items-center justify-between p-4 rounded-lg transition-all duration-300 border ${
+                          isHovered
+                            ? "bg-[#03C975]/5 border-[#03C975] scale-[1.02] shadow-sm translate-x-1"
+                            : "bg-gray-50 hover:bg-gray-100 border-transparent"
+                        }`}
+                        onMouseEnter={() => setHoveredId(item.id)}
+                        onMouseLeave={() => setHoveredId(null)}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-gray-200">
-                            <Icon className="w-5 h-5 text-gray-600" />
+                          <div className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-colors ${
+                            isHovered ? "bg-white border-[#03C975]/30" : "bg-white border-gray-200"
+                          }`}>
+                            <Icon className={`w-5 h-5 transition-colors ${
+                              isHovered ? "text-[#03C975]" : "text-gray-600"
+                            }`} />
                           </div>
                           <div>
                             <div className="text-xs text-gray-500 mb-0.5 font-medium tracking-wide">
@@ -141,7 +164,9 @@ export default function LiveDemoSection() {
                             </div>
                           </div>
                         </div>
-                        <div className="flex items-center justify-center w-6 h-6 rounded-full bg-[#03C975]">
+                        <div className={`flex items-center justify-center w-6 h-6 rounded-full transition-all duration-300 ${
+                          isHovered ? "bg-[#03C975] scale-110 shadow-lg shadow-[#03C975]/20" : "bg-[#03C975]"
+                        }`}>
                           <Check className="w-4 h-4 text-white" strokeWidth={3} />
                         </div>
                       </div>
@@ -149,12 +174,35 @@ export default function LiveDemoSection() {
                   })}
                 </div>
 
+                {/* Mentions légales dummy section */}
+                <div className={`mt-6 p-4 rounded-lg border-2 border-dashed transition-all duration-300 ${
+                  hoveredId === "legals"
+                    ? "border-[#03C975] bg-[#03C975]/5 scale-[1.02]"
+                    : "border-gray-100 bg-transparent text-gray-300"
+                }`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <FileText className={`w-4 h-4 ${hoveredId === "legals" ? "text-[#03C975]" : "text-gray-300"}`} />
+                    <span className="text-[10px] font-bold tracking-widest uppercase">Mentions Légales</span>
+                  </div>
+                  <div className="space-y-1.5 opacity-40">
+                    <div className="h-1.5 w-full bg-current rounded-full" />
+                    <div className="h-1.5 w-[90%] bg-current rounded-full" />
+                    <div className="h-1.5 w-[40%] bg-current rounded-full" />
+                  </div>
+                </div>
+
                 {/* Completion indicator */}
-                <div className="mt-8 pt-6 border-t border-gray-200 flex items-center justify-center gap-2.5">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#03C975]">
+                <div className={`mt-8 pt-6 border-t border-gray-200 flex items-center justify-center gap-2.5 transition-all duration-500 ${
+                  hoveredId === "export" ? "scale-110" : ""
+                }`}>
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 ${
+                    hoveredId === "export" ? "bg-[#03C975] scale-125 shadow-xl shadow-[#03C975]/40" : "bg-[#03C975]"
+                  }`}>
                     <Check className="w-5 h-5 text-white" strokeWidth={3} />
                   </div>
-                  <span className="font-semibold text-base text-gray-900">
+                  <span className={`font-semibold text-base transition-colors duration-300 ${
+                    hoveredId === "export" ? "text-[#03C975]" : "text-gray-900"
+                  }`}>
                     Devis prêt à envoyer
                   </span>
                 </div>
