@@ -42,7 +42,7 @@ export default function HeroV3() {
           {/* Main heading avec animation sophistiquée */}
           <div className="space-y-6 mb-12">
             <TextReveal>
-              <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-tighter text-[#0a0a0a]">
+              <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[1.1] tracking-tighter text-[#0a0a0a] pb-4">
                 Devis professionnels
                 <br />
                 <span className="relative inline-block">
